@@ -66,7 +66,12 @@ func torchHandler(timing):
 		Inventory.set_item_disabled(1,true)
 	#pochodeň hoří když je vytažená a je odebrána když poslední dohořela
 	if(ItemSelected == 1):
-		if(burnout==0):
+		# Bez tohohle "torches>0" doslo vzdy, kdyz dohorela posledni pochoden a
+		# hrac ji porad mel vybranou: torch_update(-1) se zavolal i bez zasoby,
+		# torches sel do zaporna a burnout se pokazde obnovil na 3 - nekonecne
+		# svetlo i se zapornym poctem pochoni v inventari. Kdyz zasoba dojde,
+		# burnout uz se neobnovi a nize uvedene burnout<0 hned pochoden zhasne.
+		if(burnout==0 && torches>0):
 			torch_update(-1)
 			burnout=3
 		var burning = get_node("/root/Scene/UI/BurnOfTorch")

@@ -10,4 +10,6 @@ func _input_event(_viewport, event, _shape_idx):
 			inv.set_item_icon(2, load("res://Assets/Icons/rope_icon.png"))
 		else:
 			var player = get_node("/root/Scene/Player")
-			player.rope += 1
+			# player.gd deklaruje "ropes" (mnozne cislo) - "rope" tam neexistuje,
+			# takze tohle padalo s runtime chybou pri sebrani druheho a dalsiho lana.
+			player.ropes += 1
